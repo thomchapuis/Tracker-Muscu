@@ -31,6 +31,7 @@ nav button{border:0;border-radius:0;border-top:4px solid transparent}nav button.
 <div class="row" id="rest" style="color:var(--dim)"></div>
 <h2>Séance du jour</h2><div id="today"></div>
 <div class="row"><input id="dur" type="number" inputmode="numeric" min="1" placeholder="Durée de la séance (min)"><button id="dsave" style="width:auto">Enregistrer la durée</button></div>
+<div class="row"><label for="heure" style="white-space:nowrap">Début</label><input id="heure" type="time" value="12:00"><button id="fit">Exporter pour Strava</button></div>
 </section>
 <section id="histo" hidden><div class="row"><select id="hf"></select><button id="csv" style="width:auto">Exporter CSV</button></div><div id="hlist"></div><button id="more">Afficher plus</button><button id="out">Se déconnecter</button></section>
 <section id="stats" hidden>
@@ -44,4 +45,4 @@ nav button{border:0;border-radius:0;border-top:4px solid transparent}nav button.
 <nav hidden><button data-t="saisie" class="on">Saisie</button><button data-t="histo">Historique</button><button data-t="stats">Stats</button></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
-<script src="app.js"></script></body></html>
+<script src="app.js"></script><script src="strava.js"></script></body></html>
