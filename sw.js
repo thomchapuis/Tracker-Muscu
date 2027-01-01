@@ -1,4 +1,4 @@
-const C='muscu-v3';
+const C='muscu-v4';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','app.js','strava.js','https://cdn.jsdelivr.net/npm/@garmin/fitsdk@21.223.0/+esm','manifest.json','icon.png','https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js','https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js'])))});
 // Affichage immédiat depuis le cache, mise à jour en arrière-plan. Les données Supabase ne passent pas par ici.
 self.addEventListener('fetch',e=>{

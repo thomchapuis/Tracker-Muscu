@@ -27,10 +27,14 @@ function buildFit({Encoder,Profile},rows,start,seconds){
 if(typeof document!=='undefined') $('fit').onclick=async()=>{
   const date=$('date').value, rows=all().filter(r=>r.date===date), min=+$('dur').value;
   if(!rows.length||!(min>0))return say('Il faut au moins une série et la durée de la séance.');
+  // Copié avant tout "await" : le navigateur exige que la copie suive directement le toucher
+  const desc=[...new Set(rows.map(r=>r.exercice))].join(' / ');
+  $('desc').value=desc;$('desc').hidden=false;
+  const copie=navigator.clipboard?.writeText(desc).then(()=>true,()=>false)??Promise.resolve(false);
   try{
     const bytes=buildFit(await import(FIT_URL),rows,new Date(`${date}T${$('heure').value||'12:00'}`),Math.round(min*60));
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));a.download=`muscu-${date}.fit`;a.click();
     const inconnus=[...new Set(rows.filter(r=>!FIT[r.exercice]).map(r=>r.exercice))];
-    say('Fichier créé'+(inconnus.length?`. Non reconnus par Strava : ${inconnus.join(', ')}`:''));
+    say('Fichier créé. '+(await copie?'Description copiée, à coller dans Strava':'Copiez la description ci-dessous')+(inconnus.length?`. Non reconnus par Strava : ${inconnus.join(', ')}`:''));
   }catch(e){say('Export impossible : '+e.message)}
 };

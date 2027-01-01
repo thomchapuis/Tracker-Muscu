@@ -32,6 +32,7 @@ nav button{border:0;border-radius:0;border-top:4px solid transparent}nav button.
 <h2>Séance du jour</h2><div id="today"></div>
 <div class="row"><input id="dur" type="number" inputmode="numeric" min="1" placeholder="Durée de la séance (min)"><button id="dsave" style="width:auto">Enregistrer la durée</button></div>
 <div class="row"><label for="heure" style="white-space:nowrap">Début</label><input id="heure" type="time" value="12:00"><button id="fit">Exporter pour Strava</button></div>
+<div class="row"><input id="desc" readonly hidden aria-label="Description pour Strava"></div>
 </section>
 <section id="histo" hidden><div class="row"><select id="hf"></select><button id="csv" style="width:auto">Exporter CSV</button></div><div id="hlist"></div><button id="more">Afficher plus</button><button id="out">Se déconnecter</button></section>
 <section id="stats" hidden>
