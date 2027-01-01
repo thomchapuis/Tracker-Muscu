@@ -29,7 +29,7 @@ if(typeof document!=='undefined') $('fit').onclick=async()=>{
   if(!rows.length||!(min>0))return say('Il faut au moins une série et la durée de la séance.');
   // Copié avant tout "await" : le navigateur exige que la copie suive directement le toucher
   const desc=[...new Set(rows.map(r=>r.exercice))].join(' / ');
-  $('desc').value=desc;$('desc').hidden=false;
+  $('desc').value=desc;
   const copie=navigator.clipboard?.writeText(desc).then(()=>true,()=>false)??Promise.resolve(false);
   try{
     const bytes=buildFit(await import(FIT_URL),rows,new Date(`${date}T${$('heure').value||'12:00'}`),Math.round(min*60));

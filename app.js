@@ -64,7 +64,7 @@ function lists(){
   opts($('hf'),['Tous les exercices',...used]);
   opts($('pex'),used.some(e=>e.startsWith('Tractions'))?[...used,ALLT]:used);
 }
-function today(){if(document.activeElement!==$('dur'))$('dur').value={...durees,...dwait}[$('date').value]??'';$('today').innerHTML=all().filter(r=>r.date===$('date').value).reverse().map(item).join('')||'Aucune série pour cette date.'}
+function today(){$('desc').value=[...new Set(all().filter(r=>r.date===$('date').value).map(r=>r.exercice))].join(' / ');if(document.activeElement!==$('dur'))$('dur').value={...durees,...dwait}[$('date').value]??'';$('today').innerHTML=all().filter(r=>r.date===$('date').value).reverse().map(item).join('')||'Aucune série pour cette date.'}
 function history(){
   const l=all().filter(r=>$('hf').selectedIndex<1||r.exercice===$('hf').value).reverse();
   $('hlist').innerHTML=l.slice(0,shown).map(item).join('');$('more').hidden=l.length<=shown;
@@ -123,6 +123,7 @@ document.addEventListener('click',async e=>{
 $('grp').onchange=()=>{opts($('ex'),groups()[$('grp').value]);prefill()};
 $('ex').onchange=prefill;$('date').onchange=today;$('hf').onchange=()=>{shown=50;history()};$('more').onclick=()=>{shown+=50;history()};
 $('per').onchange=$('pex').onchange=stats;
+$('copy').onclick=()=>navigator.clipboard.writeText($('desc').value).then(()=>say('Description copiée'),()=>say('Copie refusée : sélectionnez le texte à la main'));
 $('add').onclick=()=>{const n=prompt(`Nouvel exercice dans « ${$('grp').value} »`)?.trim();if(!n)return;write('custom',[...read('custom',[]),{groupe:$('grp').value,exercice:n}]);lists();$('ex').value=n;prefill()};
 $('csv').onclick=()=>{const k=['date','exercice','groupe','series','reps','poids_kg','notes'];const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[k,...all().map(r=>k.map(c=>r[c]))].map(l=>l.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(';')).join('\n')],{type:'text/csv'}));a.download='muscu.csv';a.click()};
 function show(ok){$('login').hidden=ok;$('app').hidden=!ok;document.querySelector('nav').hidden=!ok}
